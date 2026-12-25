@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Drzewo rodzinne</title>
+<link rel="icon" href="leluja.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/UbuntuSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.500"/><rect x="3" y="16" width="6" height="5" rx="1.500"/><rect x="15" y="16" width="6" height="5" rx="1.500"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 20h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM3 4h18v4H3zM10 12h4"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 5v5h5M4.500 10A8 8 0 1 1 4 13"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></symbol>
+  <symbol id="i-twin" viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2"/><path d="M9 19h9a1 1 0 0 0 1-1V9"/></symbol>
+  <symbol id="i-unlink" viewBox="0 0 24 24"><path d="M9 15 6.500 17.500a3.500 3.500 0 0 1-5-5L5 9M15 9l2.500-2.500a3.500 3.500 0 0 1 5 5L19 15M8 4v2M16 18v2" transform="translate(1.200 1.200) scale(.9)"/></symbol>
+  <symbol id="leluja" viewBox="0 0 64 64">
+    <path fill="var(--leluja, currentColor)" d="M30.500 60V14h3v46zM22 60c2-5 5-7 10-7s8 2 10 7zM32 3l4 6-4 7-4-7z"/>
+    <path fill="var(--ff)" d="M29 34C17 35 7 29 4 17c5 1 8 3 10 6 0-3 1-6 3-9 6 5 11 11 12 20z"/>
+    <path fill="var(--mf)" d="M35 34c12 1 22-5 25-17-5 1-8 3-10 6 0-3-1-6-3-9-6 5-11 11-12 20z"/>
+    <path fill="var(--fm)" d="M29 51c-9 2-17-2-21-11 4 0 7 1 9 3 0-3 0-5 1-7 6 3 10 8 11 15z"/>
+    <path fill="var(--mm)" d="M35 51c9 2 17-2 21-11-4 0-7 1-9 3 0-3 0-5-1-7-6 3-10 8-11 15z"/>
+  </symbol>
+</svg>
+
+<header>
+  <h1><svg aria-hidden="true"><use href="#leluja"/></svg><span>Drzewo rodzinne</span></h1>
+  <nav aria-label="Widoki">
+    <button data-view="tree" class="tab active" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-tree"/></svg>Drzewo</button>
+    <button data-view="stats" class="tab"><svg class="i" aria-hidden="true"><use href="#i-stats"/></svg>Statystyki</button>
+    <button data-view="calendar" class="tab"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Kalendarz</button>
+  </nav>
+  <div class="search">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="search" type="search" placeholder="Szukaj osoby" autocomplete="off" aria-label="Szukaj osoby">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="search-results" class="dropdown" hidden></div>
+  </div>
+  <div class="tools">
+    <button id="add-person" class="primary"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Dodaj osobę</span></button>
+    <button id="theme" class="icon" aria-label="Przełącz jasny i ciemny wygląd" title="Jasny lub ciemny wygląd"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <button id="more" class="icon" popovertarget="more-menu" aria-label="Dane i ustawienia" title="Dane i ustawienia"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
+  </div>
+</header>
+
+<div id="more-menu" popover>
+  <button id="import-gedcom"><svg class="i" aria-hidden="true"><use href="#i-import"/></svg>Importuj GEDCOM</button>
+  <a id="backup" class="button" href="/api/backup"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Zapisz kopię</a>
+  <button id="restore"><svg class="i" aria-hidden="true"><use href="#i-restore"/></svg>Wczytaj kopię</button>
+  <hr>
+  <button id="settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>Ustawienia</button>
+</div>
+
+<main>
+  <section id="view-tree" class="view" aria-label="Drzewo">
+    <div id="viewport">
+      <div id="bands" aria-hidden="true"></div>
+      <div id="canvas"><svg id="links" aria-hidden="true"></svg><div id="tiles"></div></div>
+    </div>
+    <div id="focus-note" hidden></div>
+    <div id="empty" class="empty" hidden>
+      <svg aria-hidden="true"><use href="#leluja"/></svg>
+      <h2>Zacznij od siebie</h2>
+      <p>Dodaj pierwszą osobę, a potem dołączaj do niej rodziców, partnera i dzieci. Masz już drzewo w innym programie? Zaimportuj plik GEDCOM.</p>
+      <div class="actions">
+        <button id="empty-add" class="primary">Dodaj pierwszą osobę</button>
+        <button id="empty-import">Importuj GEDCOM</button>
+      </div>
+    </div>
+    <div class="legend" id="legend" role="group" aria-label="Podświetl gałąź rodziny">
+      <button data-line="FF" aria-pressed="false"><i style="background:var(--ff)"></i>Ojciec ojca</button>
+      <button data-line="FM" aria-pressed="false"><i style="background:var(--fm)"></i>Matka ojca</button>
+      <button data-line="MF" aria-pressed="false"><i style="background:var(--mf)"></i>Ojciec matki</button>
+      <button data-line="MM" aria-pressed="false"><i style="background:var(--mm)"></i>Matka matki</button>
+      <span><i class="white"></i>Rodzeństwo przodków</span>
+    </div>
+    <div class="zoom" id="zoom">
+      <button id="zoom-out" class="icon" aria-label="Oddal" title="Oddal"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output id="zoom-level">100%</output>
+      <button id="zoom-in" class="icon" aria-label="Przybliż" title="Przybliż"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button id="zoom-fit" class="icon" aria-label="Pokaż całe drzewo" title="Pokaż całe drzewo"><svg class="i" aria-hidden="true"><use href="#i-fit"/></svg></button>
+      <button id="zoom-center" class="icon" aria-label="Wyśrodkuj" title="Wyśrodkuj"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></button>
+    </div>
+  </section>
+  <section id="view-stats" class="view page" aria-label="Statystyki" hidden></section>
+  <section id="view-calendar" class="view page" aria-label="Kalendarz" hidden></section>
+</main>
+
+<aside id="panel" aria-label="Karta osoby" tabindex="-1" hidden></aside>
+<div id="modal" class="modal" hidden><div id="modal-box" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<dialog id="ask"><p id="ask-text"></p><form method="dialog" class="actions"><button value="yes" id="ask-yes" class="primary"></button><button value="" id="ask-no">Anuluj</button></form></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input id="file-gedcom" type="file" accept=".ged,.gedcom" hidden>
+<input id="file-restore" type="file" accept=".zip" hidden>
+<input id="file-media" type="file" accept="image/*,.pdf,.tif,.tiff" multiple hidden>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
